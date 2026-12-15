@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+:root {
+  /* Core brand palette */
+  --bg-canvas: #ffffff;
+  --bg-alt: #f5f5f3;
+  --ink: #111111;
+  --ink-soft: #262626;
+  --silver: #c4c5c7;
+  --muted: #626262;
+  --hairline: #e5e5e5;
+
+  /* Atmospheric tones inspired by the Colift brand poster */
+  --atmo-mist: #a5b6bc;
+  --atmo-sand: #d0cbb3;
+  --atmo-stone: #656a60;
+  --atmo-charcoal: #34352c;
+  --atmo-earth: #302318;
+
+  /* Product demo channel accents */
+  --accent-content: #a99af4;
+  --accent-content-bg: #f4f2fe;
+  --accent-content-text: #473699;
+
+  --accent-paid: #85b6f9;
+  --accent-paid-bg: #eef5ff;
+  --accent-paid-text: #1c4c8c;
+
+  --accent-seo: #83ceac;
+  --accent-seo-bg: #edf9f3;
+  --accent-seo-text: #185e41;
+
+  --accent-geo: #eca5c4;
+  --accent-geo-bg: #fdf1f6;
+  --accent-geo-text: #892c54;
+
+  --accent-lpo: #f2bc79;
+  --accent-lpo-bg: #fef6eb;
+  --accent-lpo-text: #854b0a;
+
+  --accent-ops: #bfc9d8;
+  --accent-ops-bg: #f2f4f8;
+  --accent-ops-text: #3a495e;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+    font-family: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-label {
+  font-family: var(--font-fragment-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Native <dialog> modal scroll containment (modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(17, 17, 17, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native <details> accordion smooth disclosure (modern-web-guidance) */
+.colift-accordion details summary {
+  list-style: none;
+}
+.colift-accordion details summary::-webkit-details-marker {
+  display: none;
+}
+
+.colift-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.colift-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .colift-accordion details::details-content {
+    transition: block-size 0.3s var(--ease-editorial), content-visibility 0.3s allow-discrete;
+  }
+}
+
+/* Editorial Eyebrow 3x3 pixel pulse */
+@keyframes eyebrowPulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0.45;
+  }
+}
+
+.eyebrow-px {
+  animation: eyebrowPulse 2.6s var(--ease-editorial) infinite;
+}
+
+/* Hero initial entrance (immediate first paint, crisp stagger) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stageRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-1 {
+  animation: heroRise 520ms var(--ease-editorial) both;
+}
+.animate-hero-2 {
+  animation: heroRise 520ms var(--ease-editorial) 80ms both;
+}
+.animate-hero-3 {
+  animation: heroRise 520ms var(--ease-editorial) 150ms both;
+}
+.animate-stage-enter {
+  animation: stageRise 650ms var(--ease-editorial) 200ms both;
+}
+
+/* Subtle atmospheric grain pattern (inline SVG data URI) */
+.bg-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Scrollbar hiding for horizontal mobile tablists */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tab underline indicator (non-color WCAG 1.4.1) */
+[role="tab"][aria-selected="true"].colift-tab-underline::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .eyebrow-px,
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-stage-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
