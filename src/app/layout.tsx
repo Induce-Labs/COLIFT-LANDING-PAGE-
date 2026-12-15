@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Fragment_Mono } from "next/font/google";
+import { Fragment_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { DemoProvider } from "@/components/DemoContext";
 import "./globals.css";
 
-const geist = Geist({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Geist is self-hosted: Google Fonts serves it from extensionless URLs,
+// which the next/font/google loader cannot handle at build time.
+const geist = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-geist",
   display: "swap",
 });
